@@ -9,7 +9,9 @@ DEV_SOURCE_BYTES = 32768
 # (test_lock_sources.py) asks both for every file its lock can name. These lists are ADD ONLY: when HAIL-Bench moves
 # code to a new directory, add the new place here and keep the old one, because old locks name the old place for ever.
 SOURCE_PYTHON_ROOTS = ('openarm365', 'openarm365_dev', 'openarm365_dev_v2', 'curobo_v2')    # *.py below these top-level directories
-SOURCE_HARNESS_ROOTS = ('benchmarks/attention_harness',)                                    # code and page files below these
+SOURCE_HARNESS_ROOTS = ('benchmarks/attention_harness',                                     # code and page files below these
+                        # 12-08: harness code moves into the hail package (HAIL-Bench lock_sources.HAIL_HARNESS)
+                        'hail/storage', 'hail/agents', 'hail/memory', 'hail/server', 'hail/sim')
 SOURCE_HARNESS_SUFFIXES = ('.py', '.js', '.html', '.css')
 SOURCE_FILES = ('benchmarks/attention_harness/dev_failure_rules.json',)
 
