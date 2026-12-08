@@ -632,8 +632,9 @@ class DevV2Evidence:
         from .applicability import interface_digest
         require('sdk_interface_sha256' not in d['context'] or interface_digest(sdk) == d['context']['sdk_interface_sha256'], 'SDK interface identity does not match contract and prompt')
         require(sdk['planner_lock'] == lock['planner_lock']['sha256'] and sdk['robot_model_identity'] == lock['model_sources'], 'SDK identity lock mismatch')
+        from .source_policy import SOURCE_PYTHON_ROOTS
         expected_files = {str(Path(n).relative_to(lock['source_root'])): sha for n, sha in lock['files'].items()
-                          if Path(n).is_relative_to(lock['source_root']) and any(part in Path(n).parts for part in ('openarm365', 'openarm365_dev', 'openarm365_dev_v2', 'curobo_v2')) and '/tests/' not in n}
+                          if Path(n).is_relative_to(lock['source_root']) and any(part in Path(n).parts for part in SOURCE_PYTHON_ROOTS) and '/tests/' not in n}
         require(expected_files and sdk['implementation'] == expected_files, 'SDK implementation source list mismatch')
         return catalog, manifest, config, record, source, cell
 

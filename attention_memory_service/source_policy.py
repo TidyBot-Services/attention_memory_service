@@ -4,6 +4,15 @@ from pathlib import Path
 LEGACY_SOURCE_BYTES = 16384
 DEV_SOURCE_BYTES = 32768
 
+# Which paths (relative to a lock's source_root) a Dev-tier run may change between its original lock and the code it
+# runs on. HAIL-Bench keeps the same rule in openarm365_dev_v2/lock_sources.py and a test there
+# (test_lock_sources.py) asks both for every file its lock can name. These lists are ADD ONLY: when HAIL-Bench moves
+# code to a new directory, add the new place here and keep the old one, because old locks name the old place for ever.
+SOURCE_PYTHON_ROOTS = ('openarm365', 'openarm365_dev', 'openarm365_dev_v2', 'curobo_v2')    # *.py below these top-level directories
+SOURCE_HARNESS_ROOTS = ('benchmarks/attention_harness',)                                    # code and page files below these
+SOURCE_HARNESS_SUFFIXES = ('.py', '.js', '.html', '.css')
+SOURCE_FILES = ('benchmarks/attention_harness/dev_failure_rules.json',)
+
 
 def dev_tier(config):
     return (config.get('budget_tier') == 'dev'
@@ -24,9 +33,9 @@ def source_file(lock, name):
     rel = path.relative_to(root)
     return ('model' not in rel.parts and name not in lock.get('model_sources', {})
             and name != lock['planner_lock']['path']
-            and (str(rel)=='benchmarks/attention_harness/dev_failure_rules.json'
-                 or rel.parts[0] in {'openarm365', 'openarm365_dev', 'openarm365_dev_v2', 'curobo_v2'} and path.suffix == '.py'
-                 or str(rel).startswith('benchmarks/attention_harness/') and path.suffix in {'.py', '.js', '.html', '.css'}))
+            and (str(rel) in SOURCE_FILES
+                 or rel.parts[0] in SOURCE_PYTHON_ROOTS and path.suffix == '.py'
+                 or any(str(rel).startswith(folder + '/') for folder in SOURCE_HARNESS_ROOTS) and path.suffix in SOURCE_HARNESS_SUFFIXES))
 
 
 def drift_record(config, origin, current, origin_sha, current_sha):
