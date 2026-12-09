@@ -1,3 +1,10 @@
+> **Moved / 已迁移 (2026-12-09):** This repository has been merged, with its full history, into
+> [HAIL-Bench](https://github.com/shaoyifei96/HAIL-Bench) at `services/memory/` and is no longer developed here.
+> Please do not push new commits or open PRs here; it will be archived (read-only) soon.
+> HAIL-Bench is currently private and is planned to be made public.
+>
+> 本仓库已连同历史并入 HAIL-Bench 的 `services/memory/`，此处不再维护，请勿再提交；不久后会设为只读。
+
 # TidyBot Attention Memory Service
 
 Independent, evidence-gated Memory Service for AttentionBench v2. This package
